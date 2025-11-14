@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.4/lottie.min.js"></script> <!-- Lottie Script -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js Script -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="weather-box">
+      <h1 class="title">Weather App</h1>
+      
+      <!-- Buttons for user input -->
+      <button onclick="getWeatherByGeolocation()" class="btn">Use My Location</button>
+
+      <!-- City input for manual search -->
+      <div class="city-input">
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button onclick="getWeatherByCity()" class="btn">Get Weather</button>
+      </div>
+
+      <div id="weatherInfo" class="weather-info">
+        <!-- Weather information will be displayed here -->
+      </div>
+
+      <canvas id="weatherChart" width="300" height="200"></canvas> <!-- Chart.js Canvas -->
+    </div>
+  </div>
+
+  <script>
+    const apiKey = "133228ead167743e16d471097314df09";
+    let weatherData = []; // For storing temperature data for the graph
+
+    // Use Geolocation API to get the user's location
+    function getWeatherByGeolocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          getWeather(lat, lon);
+        }, error => {
+          alert("Geolocation failed. Please enter a city name.");
+        });
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    // Get weather by city name
+    function getWeatherByCity() {
+      const cityName = document.getElementById("cityInput").value;
+      if (cityName) {
+        const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${apiKey}&units=metric`;
+
+        fetch(apiUrl)
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.weather && data.weather.length > 0) {
+              const weatherDescription = data.weather[0].description;
+              const temperature = data.main.temp;
+              const humidity = data.main.humidity;
+              const windSpeed = data.wind.speed;
+              const weatherIcon = `https://openweathermap.org/img/wn/${data.weather[0].icon}.png`;
+
+              // Update weather details
+              const weatherDetails = `
+                <div class="weather-header">
+                  <h2>Weather in ${cityName}</h2>
+                  <img src="${weatherIcon}" alt="Weather Icon" class="weather-icon">
+                </div>
+                <div class="weather-temp">
+                  <h3>${temperature}°C</h3>
+                  <p>${weatherDescription}</p>
+                </div>
+                <div class="weather-details">
+                  <p><strong>Humidity:</strong> ${humidity}%</p>
+                  <p><strong>Wind Speed:</strong> ${windSpeed} m/s</p>
+                </div>
+              `;
+              document.getElementById("weatherInfo").innerHTML = weatherDetails;
+
+              // Use animated weather icon
+              animateWeatherIcon(weatherDescription);
+
+              // Store data for chart (mock data for now)
+              weatherData.push(temperature); // Add current temperature to graph data
+              if (weatherData.length > 5) weatherData.shift(); // Keep last 5 values
+
+              // Update graph with new data
+              updateChart();
+            } else {
+              document.getElementById("weatherInfo").innerText = "No weather data available.";
+            }
+          })
+          .catch(error => {
+            console.error("Error fetching weather data:", error);
+            document.getElementById("weatherInfo").innerText = "Error fetching weather data.";
+          });
+      } else {
+        alert("Please enter a city name.");
+      }
+    }
+
+    // Animate weather icon based on description (using Lottie)
+    function animateWeatherIcon(weatherDescription) {
+      let animationData;
+
+      // Select Lottie animation based on weather description
+      if (weatherDescription.includes("rain")) {
+        animationData = 'https://assets10.lottiefiles.com/packages/lf20_zfqlptjw.json'; // Rain animation
+      } else if (weatherDescription.includes("clear")) {
+        animationData = 'https://assets10.lottiefiles.com/packages/lf20_JZbqDC.json'; // Sunny animation
+      } else if (weatherDescription.includes("cloud")) {
+        animationData = 'https://assets10.lottiefiles.com/packages/lf20_QySYD4.json'; // Cloudy animation
+      } else {
+        animationData = 'https://assets10.lottiefiles.com/packages/lf20_Vii8Fq.json'; // Default animation
+      }
+
+      const container = document.getElementById('weatherInfo');
+      container.innerHTML += '<div id="weatherAnimation"></div>';
+      const anim = document.getElementById('weatherAnimation');
+
+      lottie.loadAnimation({
+        container: anim,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: animationData
+      });
+    }
+
+    // Set up the chart for temperature trend
+    const ctx = document.getElementById('weatherChart').getContext('2d');
+    const weatherChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['1hr ago', '30min ago', 'Now', '30min from now', '1hr from now'], // Time labels
+        datasets: [{
+          label: 'Temperature (°C)',
+          data: weatherData,
+          borderColor: 'rgba(75, 192, 192, 1)',
+          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: false
+          }
+        }
+      }
+    });
+
+    // Function to update the chart with new data
+    function updateChart() {
+      weatherChart.update();
+    }
+  </script>
+</body>
+</html>

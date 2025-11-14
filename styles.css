@@ -1,0 +1,409 @@
+/* General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  transition: background 0.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #00b4d8, #90e0ef);
+}
+
+.container {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.weather-box {
+  margin-top: 20px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #0077b6;
+}
+
+.input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 5px;
+  border: 1px solid #0077b6;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 10px;
+  width: 85%;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #00b4d8;
+}
+
+/* Weather Info Styles */
+.weather-info {
+  margin-top: 20px;
+}
+
+.weather-header {
+  margin-bottom: 10px;
+}
+
+.weather-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.weather-temp h3 {
+  font-size: 36px;
+  font-weight: bold;
+  color: #0077b6;
+}
+
+.weather-temp p {
+  font-size: 18px;
+  color: #333;
+  margin-top: 5px;
+}
+
+.weather-details p {
+  font-size: 16px;
+  color: #555;
+  margin: 5px 0;
+}
+
+.weather-details strong {
+  color: #0077b6;
+}
+
+/* City Input Section */
+.city-input {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#cityInput {
+  padding: 10px;
+  font-size: 16px;
+  width: 250px;
+  border: none;
+  border-radius: 5px;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+#cityInput:focus {
+  outline: none;
+  border: 2px solid #2ecc71;
+}
+
+.city-input button {
+  background: #3498db;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.city-input button:hover {
+  background: #2980b9;
+}
+
+
+/* Media Queries */
+
+/* Mobile Devices (up to 600px) */
+@media (max-width: 600px) {
+.container {
+  width: 90%;
+  padding: 15px;
+}
+
+.title {
+  font-size: 28px;
+}
+
+.input,
+.btn {
+  width: 100%;
+}
+
+.weather-info {
+  margin-top: 15px;
+}
+
+.weather-temp h3 {
+  font-size: 32px;
+}
+
+.weather-temp p {
+  font-size: 16px;
+}
+
+.weather-details p {
+  font-size: 14px;
+}
+
+.city-input {
+  flex-direction: column;
+}
+
+#cityInput {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.city-input button {
+  width: 100%;
+}
+}
+
+/* Tablets (601px to 768px) */
+@media (min-width: 601px) and (max-width: 768px) {
+.container {
+  width: 75%;
+  padding: 20px;
+}
+
+.title {
+  font-size: 30px;
+}
+
+.input,
+.btn {
+  width: 90%;
+}
+
+.weather-info {
+  margin-top: 18px;
+}
+
+.weather-temp h3 {
+  font-size: 34px;
+}
+
+.weather-temp p {
+  font-size: 17px;
+}
+
+.weather-details p {
+  font-size: 15px;
+}
+
+.city-input {
+  flex-direction: row;
+}
+
+#cityInput {
+  width: 75%;
+  margin-right: 10px;
+}
+
+.city-input button {
+  width: 20%;
+}
+}
+
+/* Desktop (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+.container {
+  width: 60%;
+  padding: 25px;
+}
+
+.title {
+  font-size: 32px;
+}
+
+.input,
+.btn {
+  width: 85%;
+}
+
+.weather-info {
+  margin-top: 20px;
+}
+
+.weather-temp h3 {
+  font-size: 36px;
+}
+
+.weather-temp p {
+  font-size: 18px;
+}
+
+.weather-details p {
+  font-size: 16px;
+}
+
+.city-input {
+  flex-direction: row;
+}
+
+#cityInput {
+  width: 70%;
+  margin-right: 10px;
+}
+
+.city-input button {
+  width: 25%;
+}
+}
+
+/* Large Desktop (1025px and above) */
+@media (min-width: 1025px) {
+.container {
+  width: 50%;
+  padding: 30px;
+}
+
+.title {
+  font-size: 36px;
+}
+
+.input,
+.btn {
+  width: 80%;
+}
+
+.weather-info {
+  margin-top: 25px;
+}
+
+.weather-temp h3 {
+  font-size: 40px;
+}
+
+.weather-temp p {
+  font-size: 20px;
+}
+
+.weather-details p {
+  font-size: 18px;
+}
+
+.city-input {
+  flex-direction: row;
+}
+
+#cityInput {
+  width: 60%;
+  margin-right: 10px;
+}
+
+.city-input button {
+  width: 30%;
+}
+}
+@media (min-width: 1440px) {
+  .container {
+    width: 50%;
+    padding: 30px;
+  }
+  
+  .title {
+    font-size: 36px;
+  }
+  
+  .input,
+  .btn {
+    width: 80%;
+  }
+  
+  .weather-info {
+    margin-top: 25px;
+  }
+  
+  .weather-temp h3 {
+    font-size: 40px;
+  }
+  
+  .weather-temp p {
+    font-size: 20px;
+  }
+  
+  .weather-details p {
+    font-size: 18px;
+  }
+  
+  .city-input {
+    flex-direction: row;
+  }
+  
+  #cityInput {
+    width: 60%;
+    margin-right: 10px;
+  }
+  
+  .city-input button {
+    width: 30%;
+  }
+  }
+
+  @media (min-width: 2560px) {
+    .container {
+      width: 50%;
+      padding: 30px;
+    }
+    
+    .title {
+      font-size: 36px;
+    }
+    
+    .input,
+    .btn {
+      width: 80%;
+    }
+    
+    .weather-info {
+      margin-top: 25px;
+    }
+    
+    .weather-temp h3 {
+      font-size: 40px;
+    }
+    
+    .weather-temp p {
+      font-size: 20px;
+    }
+    
+    .weather-details p {
+      font-size: 18px;
+    }
+    
+    .city-input {
+      flex-direction: row;
+    }
+    
+    #cityInput {
+      width: 60%;
+      margin-right: 10px;
+    }
+    
+    .city-input button {
+      width: 30%;
+    }
+    }
